@@ -6,10 +6,10 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.webprj</groupId>
-    <artifactId>MarsRover_Playwright_Automation</artifactId>
+    <artifactId>MQTT_Playwright_Automation_1</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 
-    <name>MarsRover_Playwright_Automation</name>
+    <name>MQTT_Playwright_Automation_1</name>
     <description>Playwright Java, Cucumber, JUnit 5, and Rest Assured Automation Framework</description>
 
     <properties>
