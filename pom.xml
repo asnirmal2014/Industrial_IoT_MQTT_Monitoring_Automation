@@ -15,9 +15,9 @@
 
     <!-- Project Information -->
     <groupId>com.webprj</groupId>
-    <artifactId>MQTT_Playwright_Automation_1</artifactId>
+    <artifactId>Industrial_IoT_MQTT_Monitoring_Automation</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-    <name>MQTT_Playwright_Automation_1</name>
+    <name>Industrial_IoT_MQTT_Monitoring_Automation</name>
     <description>MQTT, NGINX, Spring Boot, Playwright Java, Cucumber, JUnit 5, and Rest Assured Automation Framework</description>
 
     <!-- ==================== PROPERTIES ==================== -->
