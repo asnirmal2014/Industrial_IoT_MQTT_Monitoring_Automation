@@ -36,7 +36,7 @@
 
         <!-- Dependency Versions -->
         <cucumber.version>8.1.0</cucumber.version>
-        <playwright.version>1.65.1</playwright.version>
+        <playwright.version>1.65.2</playwright.version>
         <paho.version>1.2.5</paho.version>
         <junit.version>6.1.2</junit.version>
         <cucumber-reporting.version>5.8.1</cucumber-reporting.version>
@@ -232,21 +232,6 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
-			
-			<!--
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-resources-plugin</artifactId>
-                <configuration>
-                    <encoding>UTF-8</encoding>
-                    <propertiesEncoding>UTF-8</propertiesEncoding>
-                    <useDefaultDelimiters>false</useDefaultDelimiters>
-                    <delimiters>
-                        <delimiter>@</delimiter>
-                    </delimiters>
-                </configuration>
-            </plugin>
-            -->
 
             <!-- MAVEN SUREFIRE PLUGIN -->
             <plugin>
