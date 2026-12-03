@@ -18,8 +18,8 @@ import org.junit.platform.suite.api.Suite;
 @ConfigurationParameter(key = Constants.ANSI_COLORS_DISABLED_PROPERTY_NAME, value = "false")
 public class TestRunner 
 {
-    // Empty – JUnit Platform Suite will pick up the annotations
-	// Empty - JUnit Platform Suite will pick up the annotations
+    // Empty – JUnit Platform Suite will pick up the annotations.
+	// Empty - JUnit Platform Suite will pick up the annotations.
 	
 	
 	/*
