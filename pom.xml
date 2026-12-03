@@ -18,7 +18,7 @@
     <artifactId>Industrial_IoT_MQTT_Monitoring_Automation</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>Industrial_IoT_MQTT_Monitoring_Automation</name>
-    <description>MQTT, NGINX, Spring Boot, Playwright Java, Cucumber, JUnit 5, and Rest Assured Automation Framework</description>
+    <description>MQTT, NGINX, Spring Boot, Playwright Java, Cucumber, JUnit 6, and Rest Assured Automation Framework</description>
 
     <!-- ==================== PROPERTIES ==================== -->
     <properties>
@@ -38,7 +38,7 @@
         <cucumber.version>8.1.0</cucumber.version>
         <playwright.version>1.65.1</playwright.version>
         <paho.version>1.2.5</paho.version>
-        <junit.version>6.1.2</junit.version>
+        <junit-bom.version>6.1.2</junit-bom.version>
         <cucumber-reporting.version>5.8.1</cucumber-reporting.version>
         <extentreports.version>5.1.2</extentreports.version>
         <javafaker.version>1.0.2</javafaker.version>
@@ -57,14 +57,14 @@
                 <scope>import</scope>
             </dependency>
         
-        	 <!-- JUnit BOM -->
-            <dependency>
-                <groupId>org.junit</groupId>
-                <artifactId>junit-bom</artifactId>
-                <version>${junit.version}</version>
-                <type>pom</type>
-                <scope>import</scope>
-            </dependency>
+        	<!-- JUNIT BOM -->
+			<dependency>
+			    <groupId>org.junit</groupId>
+			    <artifactId>junit-bom</artifactId>
+			    <version>${junit-bom.version}</version>
+			    <type>pom</type>
+			    <scope>import</scope>
+			</dependency>
         </dependencies>
     </dependencyManagement>
 
