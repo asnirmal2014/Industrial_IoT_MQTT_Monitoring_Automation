@@ -27,7 +27,7 @@
         <java.version>21</java.version>
 
         <!-- Workaround for Eclipse m2e -->
-        <maven-jar-plugin.version>3.3.0</maven-jar-plugin.version>
+        <!--<maven-jar-plugin.version>3.3.0</maven-jar-plugin.version>-->
 
         <!-- Browser Configuration -->
         <browser.name></browser.name>
@@ -35,9 +35,10 @@
         <playwright.headless>true</playwright.headless>
 
         <!-- Dependency Versions -->
-        <cucumber.version>7.20.1</cucumber.version>
+        <cucumber.version>8.1.0</cucumber.version>
         <playwright.version>1.65.1</playwright.version>
         <paho.version>1.2.5</paho.version>
+        <junit.version>6.1.2</junit.version>
         <cucumber-reporting.version>5.8.1</cucumber-reporting.version>
         <extentreports.version>5.1.2</extentreports.version>
         <javafaker.version>1.0.2</javafaker.version>
@@ -47,10 +48,20 @@
     <!-- ==================== DEPENDENCY MANAGEMENT ==================== -->
     <dependencyManagement>
         <dependencies>
+            <!-- Cucumber BOM -->
             <dependency>
                 <groupId>io.cucumber</groupId>
                 <artifactId>cucumber-bom</artifactId>
                 <version>${cucumber.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        
+        	 <!-- JUnit BOM -->
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -67,26 +78,31 @@
             <scope>test</scope>
         </dependency>
 
+		<!-- ASSERTJ -->
+        <!-- Included by Spring Boot test starter; no separate dependency required -->
         <!-- ASSERTIONS -->
+        <!--        
         <dependency>
             <groupId>org.assertj</groupId>
             <artifactId>assertj-core</artifactId>
             <scope>test</scope>
         </dependency>
+        -->
 
-        <!-- CUCUMBER -->
+        <!-- CUCUMBER BDD-->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
             <scope>test</scope>
         </dependency>
+        
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-junit-platform-engine</artifactId>
             <scope>test</scope>
         </dependency>
 
-        <!-- JUNIT 5 / PLATFORM SUITE -->
+        <!-- JUNIT 6 / PLATFORM SUITE -->
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite</artifactId>
@@ -100,18 +116,21 @@
             <version>${rest-assured.version}</version>
             <scope>test</scope>
         </dependency>
+        
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>json-path</artifactId>
             <version>${rest-assured.version}</version>
             <scope>test</scope>
         </dependency>
+        
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>xml-path</artifactId>
             <version>${rest-assured.version}</version>
             <scope>test</scope>
         </dependency>
+        
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>json-schema-validator</artifactId>
@@ -119,13 +138,15 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- REPORTING -->
+        <!-- CUCUMBER REPORTING -->
         <dependency>
             <groupId>net.masterthought</groupId>
             <artifactId>cucumber-reporting</artifactId>
             <version>${cucumber-reporting.version}</version>
             <scope>test</scope>
         </dependency>
+        
+        <!-- EXTENT REPORTS -->
         <dependency>
             <groupId>com.aventstack</groupId>
             <artifactId>extentreports</artifactId>
@@ -134,19 +155,27 @@
         </dependency>
 
         <!-- UTILITIES -->
+        <!-- LOMBOK -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <scope>provided</scope>
+            <optional>true</optional>
         </dependency>
+        
+        <!-- GSON -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
         </dependency>
+        
+        <!-- COMMONS LANG -->
         <dependency>
             <groupId>org.apache.commons</groupId>
             <artifactId>commons-lang3</artifactId>
         </dependency>
+        
+        <!-- JAVA FAKER -->
         <dependency>
             <groupId>com.github.javafaker</groupId>
             <artifactId>javafaker</artifactId>
@@ -168,24 +197,33 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- SPRING BOOT -->
+         <!-- SPRING BOOT WEB MVC / REST API -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
+
+        <!-- SPRING DATA JPA -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 
-        <!-- MQTT -->
+        <!-- SPRING BOOT TESTING -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test-classic</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- MQTT - ECLIPSE PAHO -->
         <dependency>
             <groupId>org.eclipse.paho</groupId>
             <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
             <version>${paho.version}</version>
         </dependency>
 
-        <!-- DATABASE -->
+        <!-- DATABASE - H2 -->
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
@@ -203,6 +241,7 @@
     <!-- ==================== BUILD ==================== -->
     <build>
         <plugins>
+        	<!-- SPRING BOOT MAVEN PLUGIN -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -221,6 +260,7 @@
                 </configuration>
             </plugin>
 
+            <!-- MAVEN SUREFIRE PLUGIN -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
@@ -231,6 +271,7 @@
                         <browser.name>${browser.name}</browser.name>
                         <playwright.slowmo>${playwright.slowmo}</playwright.slowmo>
                     </systemPropertyVariables>
+                    
                     <properties>
                         <configurationParameters>
                             cucumber.junit-platform.naming-strategy=long
