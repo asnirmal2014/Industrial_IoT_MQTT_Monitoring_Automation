@@ -10,7 +10,7 @@
     <version>1.0.0-SNAPSHOT</version>
 
     <name>MQTT_Playwright_Automation_1</name>
-    <description>Playwright Java, Cucumber, JUnit 5, and Rest Assured Automation Framework</description>
+    <description>MQTT, NGINX, Spring Boot, Playwright Java, Cucumber, JUnit 5, and Rest Assured Automation Framework</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
