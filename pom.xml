@@ -20,7 +20,7 @@
     <name>Industrial_IoT_MQTT_Monitoring_Automation</name>
     <description>MQTT, NGINX, Spring Boot, Playwright Java, Cucumber, JUnit 6, and Rest Assured Automation Framework</description>
 
-    <!-- ==================== PROPERTIES ==================== -->
+    <!-- PROPERTIES -->
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -45,7 +45,7 @@
         <rest-assured.version>5.5.1</rest-assured.version>
     </properties>
 
-    <!-- ==================== DEPENDENCY MANAGEMENT ==================== -->
+    <!-- DEPENDENCY MANAGEMENT -->
     <dependencyManagement>
         <dependencies>
             <!-- Cucumber BOM -->
@@ -59,7 +59,7 @@
         </dependencies>
     </dependencyManagement>
 
-    <!-- ==================== DEPENDENCIES ==================== -->
+    <!-- DEPENDENCIES -->
     <dependencies>
         <!-- PLAYWRIGHT JAVA -->
         <dependency>
@@ -100,7 +100,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- ==================== REST ASSURED ==================== -->
+        <!-- REST ASSURED -->
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
@@ -182,7 +182,7 @@
         </dependency>
         -->
 
-        <!-- TESTNG (optional) -->
+        <!-- TESTNG -->
         <!--        
         <dependency>
             <groupId>org.testng</groupId>
@@ -226,7 +226,7 @@
         </dependency>
     </dependencies>
 
-    <!-- ==================== BUILD ==================== -->
+    <!-- BUILD -->
     <build>
         <plugins>
         	<!-- SPRING BOOT MAVEN PLUGIN -->
