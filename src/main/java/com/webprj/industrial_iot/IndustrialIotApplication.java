@@ -16,4 +16,5 @@ public class IndustrialIotApplication
 	Right Click -> Run As -> Spring Boot App
 	Then in the browser type http://localhost:8080/
 */
- 
+
+
